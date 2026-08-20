@@ -1,0 +1,166 @@
+Zadanie dodatkowe 17/08/2026
+
+1. Komenda do wygenerowania samopodpisanego klucza z podanymi parametrami z zadania: 
+domena 'localhost', ip 127.0.0.1, ważność 365 dni, klucz RSA 2048 bit oraz SHA-256:
+    openssl req -x509 -newkey rsa:2048 \
+    -keyout localhost.key \
+    -out localhost.crt \
+    -sha256 \
+    -days 365 \
+    -nodes \
+    -subj "/CN=localhost" \
+    -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+
+2. Wyświetl szczegółowe informacje o certyfikacie i znajdź:
+
+Komenda:
+    openssl x509 -in localhost.crt -text -noout
+
+Właściciela:
+    CN = localhost
+
+Wystawcę:
+    CN = localhost
+
+Okres ważności:
+    Not Before: Aug 18 07:31:05 2026 GMT
+    Not After: Aug 18 07:31:05 2027 GMT
+
+Algorytm podpisu:
+    sha256WithRSAEncryption
+
+Subject Alternative Name:
+    DNS:localhost, IP Address:127.0.0.1
+
+3. Wyświetl informacje:
+  3.1. O kluczu prywatnym:
+    Komenda:
+      openssl rsa -in localhost.key -text -noout
+
+    Private-Key: (2048 bit, 2 primes)
+  modulus:
+    00:e1:2e:eb:53:86:91:98:8b:9e:3e:5f:3d:9e:a1:
+    bf:3e:d9:57:e9:56:27:d3:fe:dc:ad:c5:3d:78:c3:
+    e6:c5:6a:e5:30:5f:32:c8:86:48:b8:76:f1:5d:6e:
+    a5:35:e0:5d:8b:09:af:46:05:5b:f0:15:4a:49:e4:
+    fc:9c:b4:b5:ec:68:3b:f0:da:78:4d:1c:b5:b4:94:
+    54:5a:0b:c7:3b:dc:b1:e5:80:ff:41:d6:3f:20:9c:
+    10:86:2b:79:44:93:df:b4:e7:60:48:97:a6:e9:41:
+    a7:46:85:f1:bf:71:84:d9:12:34:04:87:f1:42:05:
+    99:c9:63:a3:12:e8:34:3a:f5:8b:30:8f:f3:dc:63:
+    13:0a:8e:cc:b7:3d:ab:83:a4:7d:9e:52:0b:2e:c9:
+    46:9a:d7:a8:b0:14:a2:18:dd:5a:96:82:7d:1a:51:
+    eb:27:0d:d9:98:52:aa:7e:a6:15:e9:7b:ed:d0:f6:
+    d0:fc:d5:6f:06:5a:b9:d9:b6:65:d0:2c:8a:02:24:
+    7b:10:98:15:56:7d:3b:59:58:7a:96:d0:40:6e:f7:
+    ee:c3:bb:fb:47:75:9d:c7:73:7d:44:d2:26:14:43:
+    88:eb:75:1b:a5:8d:f3:05:90:d8:8c:88:e8:67:94:
+    ff:93:d3:14:95:9a:50:3d:c3:81:33:b0:20:c5:06:
+    4d:ef
+    publicExponent: 65537 (0x10001)
+  privateExponent:
+    2a:d6:15:18:1f:8a:44:dd:92:6d:c5:0a:60:c9:de:
+    2a:a3:87:d0:b0:7e:05:1a:ff:79:e3:02:8d:9d:9e:
+    a1:c1:72:f5:df:b6:36:65:2d:22:42:26:2a:22:e9:
+    34:b5:88:b5:f1:52:b1:5c:45:a0:07:3c:c9:8f:d0:
+    ea:32:8a:44:fd:93:21:7f:3d:d1:55:7b:cf:6d:44:
+    1a:99:10:fe:77:3e:34:2d:74:e1:5e:53:45:ed:ca:
+    4a:eb:ac:36:fa:76:5c:e0:82:f5:6c:3b:e9:35:7f:
+    0f:b0:5d:4b:90:d9:b7:bd:79:bd:be:ea:8b:27:ab:
+    98:9e:e6:9f:ab:22:7c:70:6b:f6:d0:fd:01:69:77:
+    6f:e5:0c:c6:63:88:cf:76:c9:60:c0:45:ee:85:68:
+    67:87:62:17:b8:c8:d5:fb:61:01:00:91:40:6c:c9:
+    80:78:9c:c5:91:ac:0f:0f:ac:59:d4:82:6d:fb:c0:
+    68:f1:b9:c8:42:be:5c:3d:ea:1a:32:08:3e:05:9d:
+    fe:f5:68:d5:9a:06:ce:9c:52:5f:50:6c:6e:28:14:
+    cb:48:21:00:e9:2d:65:fa:e5:9c:4e:2e:f6:84:d6:
+    b5:fc:36:0b:d3:9e:d5:31:51:a7:53:df:50:fc:c2:
+    da:29:cc:90:a6:35:83:2a:61:6d:ee:f0:7c:80:85:
+    f1
+  prime1:
+    00:f6:de:c2:74:e3:b4:51:d2:9e:e7:6d:ea:f4:6e:
+    48:c0:01:f0:de:73:9b:d0:4a:05:49:49:de:75:c1:
+    0f:9c:36:26:3f:31:a5:40:c2:11:ba:bf:84:16:07:
+    e8:fb:79:41:e5:f9:b7:dc:fd:1e:f1:b0:3f:32:65:
+    13:63:79:0e:d1:3c:0c:c4:79:5f:07:cc:c9:ea:21:
+    ef:0a:03:7c:dc:75:7f:9a:c0:90:06:93:fb:0e:be:
+    5c:d5:d0:55:4f:62:bb:07:1a:f3:f6:72:3f:cf:26:
+    65:94:33:31:03:1f:44:23:e7:94:2c:14:e7:3d:01:
+    60:2f:a7:43:2b:1f:bc:c1:67
+  prime2:
+    00:e9:82:d6:e2:3f:00:ab:38:0c:e0:4e:e1:ab:95:
+    95:0e:0d:87:be:97:02:86:d3:96:85:f0:98:1c:25:
+    73:0b:59:f1:21:53:4e:ce:23:a4:84:3d:b9:36:22:
+    98:51:6b:2d:9a:23:0d:f3:4e:94:fb:be:c7:b7:5c:
+    ba:b2:d4:5f:3c:c9:81:12:eb:d6:05:48:6c:d0:9e:
+    3e:9b:11:78:ba:1a:85:04:f2:be:f4:54:a5:e6:6d:
+    05:be:09:db:93:f6:a2:8a:2c:ee:38:ee:d9:dc:a4:
+    75:66:0d:8a:70:08:f7:5a:4f:11:93:02:75:b7:31:
+    a1:57:16:19:95:00:aa:12:39
+  exponent1:
+    00:e7:53:f7:bd:96:7d:aa:ca:85:52:71:82:60:07:
+    53:ae:70:63:27:e0:07:1a:97:b1:fa:69:f8:c6:38:
+    e1:8a:cc:86:ec:62:75:ea:87:b0:1b:61:48:c1:68:
+    2a:1e:33:12:d8:10:37:05:22:3f:33:d4:a6:73:6f:
+    99:4a:75:ee:b7:8b:e0:9e:de:e8:78:a3:a2:74:fd:
+    d5:43:79:df:2f:a9:fe:a7:a1:57:94:82:68:17:f9:
+    b3:7e:3b:99:25:29:6b:fe:0d:78:9b:ef:94:f1:64:
+    96:7c:d7:b7:4e:a8:a6:ae:4a:5b:63:2f:37:3b:c8:
+    25:3c:a2:2c:63:a5:7a:b7:73
+  exponent2:
+    00:db:e1:e8:96:82:dd:0e:5d:69:42:8f:04:d1:9d:
+    b9:0d:d2:8f:d0:58:42:78:d3:25:1a:5a:c3:e1:3d:
+    22:67:bd:f9:e1:77:a0:ed:5b:82:bf:43:9f:f3:e9:
+    ff:a4:2b:58:75:9c:2c:b6:bf:78:6a:d5:eb:1a:2e:
+    a7:5f:5d:bb:90:71:ee:a8:f2:8a:45:cf:3d:27:f4:
+    da:df:0a:44:b4:79:e4:68:14:6c:db:86:19:f2:31:
+    17:07:2c:21:27:e3:46:8a:f6:64:1c:18:4d:ee:06:
+    ae:c5:ba:5a:71:c4:ff:a6:7a:6e:02:10:7e:e8:52:
+    43:aa:cd:94:a9:4a:46:db:81
+  coefficient:
+    41:2c:e1:a0:61:e7:08:98:93:a4:70:55:c6:8b:9b:
+    eb:f6:03:c7:28:52:e2:64:7b:d9:a2:0b:9b:3c:7e:
+    ca:77:d2:25:4b:cd:fd:19:fa:42:10:eb:7a:19:b0:
+    3f:c0:5f:bf:26:e2:ec:fe:f2:8b:97:a0:5c:5a:14:
+    56:72:ba:81:cb:c5:20:e9:fb:50:b2:7c:82:a7:ef:
+    f3:0c:37:8a:22:2f:e3:b2:f3:dc:6e:04:60:78:2f:
+    fa:bc:b9:6f:ce:2c:fd:eb:d0:b1:5b:12:ec:0a:be:
+    38:fa:97:8e:2c:1c:3c:2c:2f:71:79:6d:d8:b4:08:
+    33:b9:4c:ad:66:c3:31:7a
+
+  3.2. Wyodrębnij z certyfikatu odpowiadający mu klucz publiczny:
+    Komenda: openssl x509 -in localhost.crt -pubkey -noout > localhost.pub
+    Generuje plik localhost.pub zawierający klucz publiczny
+
+    Komenda: cat localhost.pub 
+    Wyświetla klucz publiczny zapisany w localhost.pub
+      -----BEGIN PUBLIC KEY-----
+      MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4S7rU4aRmIuePl89nqG/
+      PtlX6VYn0/7crcU9eMPmxWrlMF8yyIZIuHbxXW6lNeBdiwmvRgVb8BVKSeT8nLS1
+      7Gg78Np4TRy1tJRUWgvHO9yx5YD/QdY/IJwQhit5RJPftOdgSJem6UGnRoXxv3GE
+      2RI0BIfxQgWZyWOjEug0OvWLMI/z3GMTCo7Mtz2rg6R9nlILLslGmteosBSiGN1a
+      loJ9GlHrJw3ZmFKqfqYV6Xvt0PbQ/NVvBlq52bZl0CyKAiR7EJgVVn07WVh6ltBA
+      bvfuw7v7R3Wdx3N9RNImFEOI63UbpY3zBZDYjIjoZ5T/k9MUlZpQPcOBM7AgxQZN
+      7wIDAQAB
+    -----END PUBLIC KEY-----
+
+
+  3.3. Wyjaśnij, który klucz można udostępniać.
+    Klucz prywatny służy między innymi do potwierdzenia tożsamości serwera i wykonywania operacji kryptograficznych.
+    Klucz publiczny służy do weryfikacji.
+
+    Dlatego można udostępniać tylko i wyłącznie klucz publiczny, czyli w moim przypadku pliki:
+    localhost.pub - klucz publiczny, który można udostępniać.
+    localhost.crt - certyfikat, który zawiera klucz publiczny, więc sam certyfikat można udostępniać.
+
+    Pod żadnym pozorem nie można udostępniać pliku localhost.key, ponieważ zawiera on klucz prywatny.
+
+4. Weryfikacja poprawności samopodpisanego certyfikatu, traktując go jako zaufany certyfikat CA.
+  Komenda: openssl verify -CAfile localhost.crt localhost.crt
+
+  Odpowiedź: localhost.crt: OK
+
+  Odpowiedź OK oznacza, że OpenSSL poprawnie zweryfikował podpis certyfikatu, traktując localhost.crt jako zaufany certyfikat CA.
+
+  Nie oznacza to jednak, że jest on automatycznie zaufany przez system operacyjny, czy przeglądarkę, ponieważ jest to certyfikat samopodpisany. 
+  W środowisku produkcyjnym przeglądarka wyświetli ostrzeżenie, dopóki certyfikat lub jego CA nie zostanie dodany do magazynu zaufanych certyfikatów.
